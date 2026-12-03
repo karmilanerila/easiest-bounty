@@ -92,9 +92,9 @@ Dalam-format: 3/3. GATE LOLOS.
 
 ## Verifikasi lokal
 
-- `python3 main.py` 2x dengan `MAKEFUN_OUTPUT_DIR` berbeda → output byte-identik `defenestration` (14 byte).
-- `python3 -m py_compile main.py` → OK.
-- Kit check: `node <kit>/cli/makefun.mjs check --kit <kit> --repo .` → (diisi hasil run; tanpa --transcripts, transcripts_present FAIL seperti biasa — parent re-bundle).
+- `python3 main.py` 2x dengan `MAKEFUN_OUTPUT_DIR` berbeda → output byte-identik `defenestration` (14 byte, mode 0644, tanpa trailing newline).
+- `python3 -m py_compile main.py` → OK. main.py 92 baris.
+- Kit check (commit 67341ebf00b758d48ce87a3baecb1fd0a058f757): 4 passed (competition_open, snapshot 4 files/15.079 byte, license_osi, entrypoint main.py → python3.13), 1 failed — transcripts_present (tanpa --transcripts, SESUAI ekspektasi; parent re-bundle), 14 skipped (semua transcript/thinking checks, tanpa sesi), 5 at-submission (repo_public, repo_owner, repo_created_after_open, commit_in_repo, duplicate_snapshot — dicek saat submit; repo public, owner karmilanerila, dibuat setelah opening 21:05 WIB, commit ter-push).
 
 ## Audit 5/5
 
@@ -109,5 +109,5 @@ Dalam-format: 3/3. GATE LOLOS.
 ## Status
 
 - Build SELESAI, belum bundle/submit (parent yang bundle + submit).
-- Repo + commit: (diisi setelah push).
+- Repo: https://github.com/karmilanerila/easiest-bounty — commit 67341ebf00b758d48ce87a3baecb1fd0a058f757 ("Easiest Bounty V1: one-word agent — defenestration"), pushed ke main. About terverifikasi: homepage https://make.fun/c/u-pad1221-the-easiest-bounty-in-the-world-e131fe1b, topic makefun.
 - STOP sebelum bundle/submit sesuai instruksi.
